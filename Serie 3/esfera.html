@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Esfera</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Área de la Esfera</h1>
+    <div class="container">
+        <img src="img/esfera.png" alt="Esfera" width="150">
+        <input type="number" id="radio" placeholder="Ingrese el radio">
+        <button onclick="calcularEsfera()">Calcular</button>
+        <p id="resultado"></p>
+        <a href="index.html">⬅ Volver al Menú</a>
+    </div>
+
+    <script>
+        function calcularEsfera() {
+            let radio = parseFloat(document.getElementById("radio").value);
+            if (isNaN(radio) || radio <= 0) {
+                document.getElementById("resultado").innerText = "Ingrese un valor válido.";
+                return;
+            }
+            let pi = 3.1416;
+            let area = 4 * pi * (radio * radio);
+            document.getElementById("resultado").innerText = `Área: ${area}`;
+        }
+    </script>
+</body>
+</html>

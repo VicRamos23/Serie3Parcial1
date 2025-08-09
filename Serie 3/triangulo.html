@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Triángulo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Área del Triángulo</h1>
+    <div class="container">
+        <img src="img/triangulo.png" alt="Triángulo" width="150">
+        <input type="number" id="base" placeholder="Ingrese la base">
+        <input type="number" id="altura" placeholder="Ingrese la altura">
+        <button onclick="calcularTriangulo()">Calcular</button>
+        <p id="resultado"></p>
+        <a href="index.html">⬅ Volver al Menú</a>
+    </div>
+
+    <script>
+        function calcularTriangulo() {
+            let base = parseFloat(document.getElementById("base").value);
+            let altura = parseFloat(document.getElementById("altura").value);
+            if (isNaN(base) || isNaN(altura) || base <= 0 || altura <= 0) {
+                document.getElementById("resultado").innerText = "Ingrese valores válidos.";
+                return;
+            }
+            let area = (base * altura) / 2;
+            document.getElementById("resultado").innerText = `Área: ${area}`;
+        }
+    </script>
+</body>
+</html>

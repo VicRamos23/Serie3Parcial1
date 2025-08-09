@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Rectángulo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Área y Perímetro del Rectángulo</h1>
+    <div class="container">
+        <img src="img/rectangulo.png" alt="Rectángulo" width="200">
+        <input type="number" id="base" placeholder="Ingrese la base">
+        <input type="number" id="altura" placeholder="Ingrese la altura">
+        <button onclick="calcularRectangulo()">Calcular</button>
+        <p id="resultado"></p>
+        <a href="index.html">⬅ Volver al Menú</a>
+    </div>
+
+    <script>
+        function calcularRectangulo() {
+            let base = parseFloat(document.getElementById("base").value);
+            let altura = parseFloat(document.getElementById("altura").value);
+            if (isNaN(base) || isNaN(altura) || base <= 0 || altura <= 0) {
+                document.getElementById("resultado").innerText = "Ingrese valores válidos.";
+                return;
+            }
+            let area = base * altura;
+            let perimetro = 2 * (base + altura);
+            document.getElementById("resultado").innerText = 
+                `Área: ${area} | Perímetro: ${perimetro}`;
+        }
+    </script>
+</body>
+</html>
